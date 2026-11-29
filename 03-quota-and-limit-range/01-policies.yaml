@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: desc-resource-combined
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: container-defaults
+  namespace: desc-resource-combined
+spec:
+  limits:
+    - type: Container
+      min:
+        cpu: 100m
+      max:
+        cpu: 500m
+      defaultRequest:
+        cpu: 250m
+      default:
+        cpu: 400m
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: team-budget
+  namespace: desc-resource-combined
+spec:
+  hard:
+    requests.cpu: 500m

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: defaults-demo
+  namespace: desc-limit-lab
+spec:
+  containers:
+  - name: web
+    image: nginx:alpine
